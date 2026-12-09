@@ -3,26 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-  <title>盲盒礼物大赏 · 潮玩评分派对</title>
+  <title>跨年夜紫色礼物大赏 · 评分派对</title>
   <style>
     :root {
-      --bg: #fffdf5;
-      --ink: #18181b;
-      --yellow: #ffe600;
-      --pink: #ff3b9a;
-      --cyan: #00e5ff;
-      --lime: #b8ff00;
-      --purple: #8b5cf6;
+      --bg: #faf5ff;
+      --ink: #1e1333;
+      --purple-main: #7c3aed;
+      --purple-light: #f3e8ff;
+      --purple-dark: #4c1d95;
+      --gold: #fbbf24;
+      --pink: #f43f5e;
+      --cyan: #06b6d4;
+      --lime: #a3e635;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       background-color: var(--bg);
-      background-image: radial-gradient(#d4d4d8 1.2px, transparent 1.2px);
+      background-image: radial-gradient(#d8b4fe 1.2px, transparent 1.2px);
       background-size: 20px 20px;
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      padding-bottom: 88px;
+      padding-bottom: 90px;
     }
     .toy-card {
       border: 2.5px solid var(--ink);
@@ -44,7 +46,7 @@
     }
     header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(255, 253, 245, 0.96);
+      background: rgba(250, 245, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 2.5px solid var(--ink);
       padding: 10px 14px;
@@ -54,11 +56,11 @@
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .logo-box {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: var(--yellow); border: 2.5px solid var(--ink);
+      width: 44px; height: 44px; border-radius: 14px;
+      background: #c084fc; border: 2.5px solid var(--ink);
       box-shadow: 3px 3px 0 var(--ink);
       display: flex; align-items: center; justify-content: center;
-      font-size: 22px; transform: rotate(-4deg); flex-shrink: 0;
+      font-size: 24px; transform: rotate(-3deg); flex-shrink: 0;
     }
     .container { max-width: 600px; margin: 0 auto; padding: 14px; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
@@ -72,31 +74,37 @@
       padding: 8px 12px; border: 2px solid var(--ink); border-radius: 12px;
       font-size: 12px; font-weight: 900; background: #fff; cursor: pointer;
     }
-    .sort-btn.active { background: var(--yellow); box-shadow: 2px 2px 0 var(--ink); }
+    .sort-btn.active { background: #d8b4fe; box-shadow: 2px 2px 0 var(--ink); }
 
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .gift-card { overflow: hidden; display: flex; flex-direction: column; cursor: pointer; }
     .gift-img-wrap {
-      position: relative; aspect-ratio: 1/1; background: #fafafa;
+      position: relative; aspect-ratio: 1/1; background: #f5f3ff;
       border-bottom: 2.5px solid var(--ink); overflow: hidden;
       display: flex; align-items: center; justify-content: center;
     }
     .gift-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .score-badge {
       position: absolute; top: 8px; right: 8px;
-      background: var(--yellow); border: 2px solid var(--ink);
+      background: var(--gold); border: 2px solid var(--ink);
       box-shadow: 2px 2px 0 var(--ink); border-radius: 8px;
       padding: 2px 7px; font-size: 12px; font-weight: 900;
+    }
+    .first-crown {
+      position: absolute; top: 8px; left: 8px;
+      background: #7c3aed; color: #fff; border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink); border-radius: 8px;
+      padding: 2px 6px; font-size: 11px; font-weight: 900;
     }
     .gift-body { padding: 10px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
     .gift-title { font-size: 14px; font-weight: 900; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .gift-desc {
-      font-size: 11px; color: #52525b; margin: 0; line-height: 1.4;
+      font-size: 11px; color: #4c1d95; margin: 0; line-height: 1.4;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .gift-footer {
       display: flex; justify-content: space-between; align-items: center;
-      padding-top: 6px; border-top: 1px dashed #e4e4e7; font-size: 11px; font-weight: 800;
+      padding-top: 6px; border-top: 1px dashed #e9d5ff; font-size: 11px; font-weight: 800;
     }
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 25;
@@ -111,12 +119,12 @@
       padding: 7px 4px; border-radius: 12px; border: 2px solid transparent;
       background: transparent; font-size: 11px; font-weight: 900;
       display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
-      color: #71717a;
+      color: #6b7280;
     }
-    .nav-btn.active { background: var(--yellow); border-color: var(--ink); color: var(--ink); }
+    .nav-btn.active { background: #d8b4fe; border-color: var(--ink); color: var(--ink); }
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 40;
-      background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+      background: rgba(30,19,51,0.65); backdrop-filter: blur(4px);
       display: none; align-items: flex-end; justify-content: center;
     }
     .modal-backdrop.open { display: flex; }
@@ -129,22 +137,49 @@
       background: var(--bg); border-top: 3px solid var(--ink); border-radius: 24px 24px 0 0;
       padding: 18px;
     }
-    .score-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0; }
-    .score-num {
-      height: 42px; border-radius: 12px; border: 2px solid var(--ink);
-      background: #fafafa; font-weight: 900; font-size: 15px; cursor: pointer;
+    .slider-row {
+      margin-bottom: 12px; background: #fff; padding: 10px 12px;
+      border-radius: 12px; border: 2px solid var(--ink);
     }
-    .score-num.active { background: var(--pink); color: #fff; box-shadow: 2px 2px 0 var(--ink); transform: translateY(-2px); }
+    .slider-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; font-weight: 900; font-size: 13px;
+    }
+    .slider-val {
+      background: #d8b4fe; border: 1.5px solid var(--ink);
+      padding: 1px 8px; border-radius: 8px; font-size: 13px; font-weight: 900;
+    }
+    .dim-slider {
+      width: 100%; -webkit-appearance: none; appearance: none;
+      height: 8px; border-radius: 4px; background: #e9d5ff; outline: none;
+      border: 1.5px solid var(--ink);
+    }
+    .dim-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: #7c3aed; border: 2px solid var(--ink);
+      cursor: pointer; box-shadow: 1px 1px 0 var(--ink);
+    }
+    .dim-desc {
+      font-size: 11px; color: #6b7280; font-weight: 700; margin-top: 4px;
+    }
     .toast {
       position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 60;
-      background: var(--ink); color: var(--yellow); border: 2px solid var(--yellow);
+      background: var(--ink); color: #facc15; border: 2px solid #facc15;
       padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 900;
-      display: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      display: none; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.3);
     }
     #errorBox {
       display: none; margin: 12px; padding: 12px; background: #fee2e2;
       border: 2px solid #ef4444; border-radius: 12px; font-size: 12px; color: #991b1b;
     }
+    .role-tag {
+      display: inline-block; font-size: 10px; font-weight: 900;
+      padding: 1px 6px; border-radius: 6px; border: 1.5px solid var(--ink);
+    }
+    .role-judge { background: #d8b4fe; color: #4c1d95; }
+    .role-player { background: #fed7aa; color: #9a3412; }
+    .role-ai { background: #a7f3d0; color: #065f46; }
   </style>
 </head>
 <body>
@@ -154,14 +189,14 @@
   <header>
     <div class="header-inner">
       <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-        <div class="logo-box">🎁</div>
+        <div class="logo-box">🔮</div>
         <div style="min-width:0;">
-          <div style="font-size:16px;font-weight:900;line-height:1.2;">盲盒礼物大赏</div>
-          <div id="subtitle" style="font-size:11px;font-weight:700;color:#71717a;">1-10分打分 · 点击礼物即可评</div>
+          <div style="font-size:15px;font-weight:900;line-height:1.2;color:var(--purple-dark);">跨年夜紫色礼物大赏</div>
+          <div id="subtitle" style="font-size:11px;font-weight:700;color:#6b21a8;">100元内 · 紫色主题 · 只决出1个第1名</div>
         </div>
       </div>
       <button id="profileBtn" class="toy-btn" style="background:#fff;padding:6px 10px;border-radius:12px;font-size:12px;">
-        👤 设置昵称
+        👤 选手/评委身份
       </button>
     </div>
   </header>
@@ -170,11 +205,11 @@
 
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
-      <button class="nav-btn active" data-tab="feed">🔥<span>广场</span></button>
-      <button class="nav-btn" data-tab="rank">🏆<span>榜单</span></button>
-      <button class="nav-btn" data-tab="gacha">🎲<span>盲盒</span></button>
-      <button id="openUploadBtn" class="toy-btn" style="background:var(--lime);border-radius:12px;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;">
-        ➕<span>传礼物</span>
+      <button class="nav-btn active" data-tab="feed">🎁<span>展厅</span></button>
+      <button class="nav-btn" data-tab="rank">🏆<span>总分榜</span></button>
+      <button class="nav-btn" data-tab="rules">📜<span>赛制说明</span></button>
+      <button id="openUploadBtn" class="toy-btn" style="background:#c084fc;border-radius:12px;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;">
+        ➕<span>交礼物</span>
       </button>
     </div>
   </nav>
@@ -183,17 +218,33 @@
   <div id="profileModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 style="margin:0;font-size:18px;font-weight:900;">设置你的派对身份</h3>
+        <h3 style="margin:0;font-size:18px;font-weight:900;color:var(--purple-dark);">选择你的派对身份</h3>
         <button onclick="closeModal('profileModal')" class="toy-btn" style="background:#fff;width:32px;height:32px;border-radius:999px;">✕</button>
       </div>
-      <div style="font-size:12px;font-weight:900;margin-bottom:8px;">选一个潮玩头像</div>
-      <div id="avatarGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px;"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <span style="font-size:12px;font-weight:900;">你的昵称</span>
-        <button type="button" onclick="randomNick()" style="border:none;background:none;color:var(--pink);font-weight:900;font-size:12px;cursor:pointer;">🎲 随机一个</button>
+
+      <div style="font-size:12px;font-weight:900;margin-bottom:6px;">请选择你的赛制身份：</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+        <div id="roleJudgeBtn" onclick="selectRole('judge')" class="toy-card" style="padding:12px;cursor:pointer;text-align:center;background:#fff;">
+          <div style="font-size:24px;">⚖️</div>
+          <div style="font-weight:900;font-size:14px;margin-top:2px;">4位场外评委</div>
+          <div style="font-size:11px;color:#6b7280;margin-top:2px;">含AI权重70% · 评所有礼物</div>
+        </div>
+        <div id="rolePlayerBtn" onclick="selectRole('player')" class="toy-card" style="padding:12px;cursor:pointer;text-align:center;background:#fff;">
+          <div style="font-size:24px;">🎮</div>
+          <div style="font-weight:900;font-size:14px;margin-top:2px;">4位参赛选手</div>
+          <div style="font-size:11px;color:#6b7280;margin-top:2px;">权重30% · 互评其余3人</div>
+        </div>
       </div>
-      <input id="nickInput" class="search-input" style="width:100%;margin-bottom:14px;" placeholder="输入你的名字或外号" maxlength="20" />
-      <button onclick="saveProfile()" class="toy-btn" style="width:100%;padding:12px;border-radius:14px;background:var(--lime);font-size:15px;">确认进入派对！</button>
+
+      <div style="font-size:12px;font-weight:900;margin-bottom:8px;">选一个专属头像</div>
+      <div id="avatarGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px;"></div>
+      
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-size:12px;font-weight:900;">你的名字 / 编号</span>
+        <button type="button" onclick="randomNick()" style="border:none;background:none;color:var(--purple-main);font-weight:900;font-size:12px;cursor:pointer;">🎲 换个名字</button>
+      </div>
+      <input id="nickInput" class="search-input" style="width:100%;margin-bottom:14px;" placeholder="例如：选手1号小紫 / 场外评委A" maxlength="20" />
+      <button onclick="saveProfile()" class="toy-btn" style="width:100%;padding:12px;border-radius:14px;background:#c084fc;font-size:15px;">确认进入派对！</button>
     </div>
   </div>
 
@@ -201,19 +252,22 @@
   <div id="uploadModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 style="margin:0;font-size:18px;font-weight:900;">🎁 上传我的礼物</h3>
+        <h3 style="margin:0;font-size:18px;font-weight:900;color:var(--purple-dark);">🎁 提交我的紫色礼物</h3>
         <button onclick="closeModal('uploadModal')" class="toy-btn" style="background:#fff;width:32px;height:32px;border-radius:999px;">✕</button>
       </div>
+      <div class="toy-card" style="background:#faf5ff;padding:8px 12px;margin-bottom:12px;font-size:12px;font-weight:800;color:var(--purple-dark);">
+        ✨ 赛制要求：价值 100 元以内，必须符合紫色主题！提交后 AI 鉴礼官将实时自动评分。
+      </div>
       <input type="file" id="giftFileInput" accept="image/*" style="display:none;" />
-      <div onclick="document.getElementById('giftFileInput').click()" class="toy-card" style="border-style:dashed;padding:16px;text-align:center;cursor:pointer;margin-bottom:12px;">
+      <div onclick="document.getElementById('giftFileInput').click()" class="toy-card" style="border-style:dashed;padding:16px;text-align:center;cursor:pointer;margin-bottom:12px;background:#faf5ff;">
         <div id="uploadPreviewWrap">
-          <div style="font-size:28px;">📸</div>
-          <div style="font-size:13px;font-weight:900;margin-top:4px;">点击拍照或从相册选择</div>
+          <div style="font-size:28px;">📷</div>
+          <div style="font-size:13px;font-weight:900;margin-top:4px;">点击拍照或上传礼物实物图</div>
         </div>
       </div>
-      <input id="giftTitleInput" class="search-input" style="width:100%;margin-bottom:10px;" placeholder="礼物名称（例如：限定猫咪摆件）" maxlength="40" />
-      <textarea id="giftDescInput" rows="3" class="search-input" style="width:100%;margin-bottom:12px;resize:none;" placeholder="介绍一下这件礼物的亮点或背后故事..." maxlength="300"></textarea>
-      <button onclick="submitGift()" class="toy-btn" style="width:100%;padding:12px;border-radius:14px;background:var(--pink);color:#fff;font-size:15px;">🚀 发布到礼物广场</button>
+      <input id="giftTitleInput" class="search-input" style="width:100%;margin-bottom:10px;" placeholder="礼物名称（例如：薰衣草紫微醺晶石香薰）" maxlength="40" />
+      <textarea id="giftDescInput" rows="3" class="search-input" style="width:100%;margin-bottom:12px;resize:none;" placeholder="描述你的礼物亮点：实用性、为什么符合紫色主题、拆箱惊喜感..." maxlength="300"></textarea>
+      <button onclick="submitGift()" class="toy-btn" style="width:100%;padding:12px;border-radius:14px;background:#7c3aed;color:#fff;font-size:15px;">🚀 提交礼物并召唤AI鉴礼</button>
     </div>
   </div>
 
@@ -246,112 +300,242 @@
       } catch(e) {}
     }
 
-    var AVATARS = ["🐱","🐶","🦊","🐰","🐼","🐸","🦄","👾","🧸","🤖","🦖","🐥"];
-    var RANDOM_NAMES = ["欧气锦鲤","暴富小熊","快乐修狗","摸鱼冠军","芝士波波","霓虹小猫"];
-    var QUICK_REASONS = ["颜值太高了！","实用性拉满","我也想抽到这个","笑死，年度显眼包","创意和心意满分"];
-    var SCORE_TEXT = {
-      1:"1分 · 抽象派整活冠军",2:"2分 · 勇气可嘉的礼物",3:"3分 · 哈哈哈有点意思",
-      4:"4分 · 勉强及格线边缘",5:"5分 · 中规中矩不出错",6:"6分 · 还可以，挺不错",
-      7:"7分 · 很实用，会喜欢！",8:"8分 · 相当优秀，好眼光",9:"9分 · 惊艳！差点就满分",
-      10:"10分 · 神仙礼物，立刻想抢走！"
-    };
+    var AVATARS = ["🔮","🍇","👾","🦄","👑","🎀","🐱","🐶","🧸","⚡","🚀","✨"];
+    var PLAYER_NAMES = ["选手1号·紫霞", "选手2号·葡萄", "选手3号·薰衣", "选手4号·丁香"];
+    var JUDGE_NAMES = ["场外评委A", "场外评委B", "场外评委C", "场外评委D"];
 
     var svgUri = function(svg) { return "data:image/svg+xml;utf8," + encodeURIComponent(svg); };
+
     var SAMPLE_GIFTS = [
       {
-        id: "g1", title: "招财猫限定手办盲盒",
-        description: "拆开直接惊呼！自带闪粉涂装和隐藏款小铃铛，摆在工位上每天吸欧气。",
-        imageUrl: svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#FFF3B0"/><circle cx="200" cy="200" r="150" fill="#FF3B9A" stroke="#18181B" stroke-width="8"/><rect x="130" y="130" width="140" height="160" rx="24" fill="#FFE600" stroke="#18181B" stroke-width="8"/><circle cx="170" cy="195" r="14" fill="#18181B"/><circle cx="230" cy="195" r="14" fill="#18181B"/><path d="M175 235 Q200 260 225 235" fill="none" stroke="#18181B" stroke-width="8" stroke-linecap="round"/></svg>'),
-        uploaderName: "阿橘", uploaderAvatar: "🐱", createdAt: Date.now() - 3600000,
+        id: "g1",
+        title: "暮色紫罗兰晶石无火香薰灯",
+        description: "严选天然紫水晶原石，搭配定制薰衣草沉香精油与实木底座夜灯，晚上点亮满室紫气东来，治愈满分！",
+        imageUrl: svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#2e1065"/><circle cx="200" cy="200" r="140" fill="#7c3aed" stroke="#1e1333" stroke-width="8"/><polygon points="200,90 260,200 230,300 170,300 140,200" fill="#d8b4fe" stroke="#1e1333" stroke-width="6"/><circle cx="200" cy="180" r="26" fill="#fbbf24"/><circle cx="160" cy="140" r="8" fill="#fff"/><circle cx="240" cy="220" r="6" fill="#fff"/></svg>'),
+        uploaderName: "选手1号·紫霞",
+        uploaderRole: "player",
+        uploaderAvatar: "🔮",
+        createdAt: Date.now() - 3600000,
         ratings: [
-          { raterName: "可乐气泡", raterAvatar: "🥤", score: 9, reason: "配色太潮了，我也想抽一个放显示器旁边！" },
-          { raterName: "摸鱼大王", raterAvatar: "👾", score: 10, reason: "盲盒开出隐藏款必须满分，欧皇本皇！" }
+          {
+            raterName: "🤖 AI首席鉴礼官",
+            raterRole: "ai",
+            raterAvatar: "🤖",
+            scores: { practical: 23, creative: 24, purple: 25, surprise: 24 },
+            total: 96,
+            reason: "【AI评析】紫色晶石契合度拉满，光影效果极具跨年仪式感，实用与颜值双丰收！"
+          },
+          {
+            raterName: "场外评委A",
+            raterRole: "judge",
+            raterAvatar: "👑",
+            scores: { practical: 24, creative: 22, purple: 25, surprise: 23 },
+            total: 94,
+            reason: "太懂浪漫了，紫气东来寓意超好，非常喜欢。"
+          },
+          {
+            raterName: "选手2号·葡萄",
+            raterRole: "player",
+            raterAvatar: "🍇",
+            scores: { practical: 22, creative: 23, purple: 24, surprise: 22 },
+            total: 91,
+            reason: "同为选手实名嫉妒，这个放在床头真的太惬意了。"
+          }
         ]
       },
       {
-        id: "g2", title: "像素波普陶瓷马克杯",
-        description: "420ml 大容量，双层隔热不烫手，杯身还有立体笑脸浮雕，早八续命神器。",
-        imageUrl: svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#D4F5FF"/><rect x="60" y="60" width="280" height="280" rx="36" fill="#00E5FF" stroke="#18181B" stroke-width="8"/><rect x="125" y="140" width="130" height="145" rx="20" fill="#FFFFFF" stroke="#18181B" stroke-width="8"/><circle cx="190" cy="212" r="28" fill="#FFE600" stroke="#18181B" stroke-width="6"/></svg>'),
-        uploaderName: "拿铁不加糖", uploaderAvatar: "☕", createdAt: Date.now() - 7200000,
+        id: "g2",
+        title: "极客复古紫透明机械小键盘",
+        description: "客制化紫透外壳 + 定制丁香轴，支持三模无线连接，敲击声音清脆，工位摸鱼打字最靓的崽。",
+        imageUrl: svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#f5f3ff"/><rect x="60" y="100" width="280" height="200" rx="24" fill="#c084fc" stroke="#1e1333" stroke-width="8"/><rect x="85" y="125" width="40" height="40" rx="8" fill="#a855f7" stroke="#1e1333" stroke-width="4"/><rect x="145" y="125" width="40" height="40" rx="8" fill="#7c3aed" stroke="#1e1333" stroke-width="4"/><rect x="205" y="125" width="40" height="40" rx="8" fill="#a855f7" stroke="#1e1333" stroke-width="4"/><rect x="265" y="125" width="40" height="40" rx="8" fill="#e9d5ff" stroke="#1e1333" stroke-width="4"/><rect x="85" y="185" width="60" height="40" rx="8" fill="#7c3aed" stroke="#1e1333" stroke-width="4"/><rect x="165" y="185" width="140" height="40" rx="8" fill="#a855f7" stroke="#1e1333" stroke-width="4"/><circle cx="300" cy="265" r="8" fill="#22c55e"/></svg>'),
+        uploaderName: "选手2号·葡萄",
+        uploaderRole: "player",
+        uploaderAvatar: "🍇",
+        createdAt: Date.now() - 7200000,
         ratings: [
-          { raterName: "阿橘", raterAvatar: "🐱", score: 8, reason: "日常每天都能用到，颜值和实用性都在线。" }
+          {
+            raterName: "🤖 AI首席鉴礼官",
+            raterRole: "ai",
+            raterAvatar: "🤖",
+            scores: { practical: 25, creative: 23, purple: 22, surprise: 23 },
+            total: 93,
+            reason: "【AI评析】100元内能搞到客制化紫透键盘，生产力工具属性点满，实用党狂喜！"
+          },
+          {
+            raterName: "场外评委B",
+            raterRole: "judge",
+            raterAvatar: "⚡",
+            scores: { practical: 25, creative: 22, purple: 20, surprise: 22 },
+            total: 89,
+            reason: "实用满分！紫色稍微有点偏灰，但确实惊艳。"
+          }
         ]
       },
       {
-        id: "g3", title: "积木永生向日葵花束",
-        description: "花了两小时亲手拼完的像素花束，不用浇水永远盛开，送礼仪式感拉满！",
-        imageUrl: svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#E8FFCC"/><circle cx="200" cy="200" r="145" fill="#B8FF00" stroke="#18181B" stroke-width="8"/><circle cx="200" cy="145" r="42" fill="#FFE600" stroke="#18181B" stroke-width="7"/><circle cx="152" cy="145" r="28" fill="#00E5FF" stroke="#18181B" stroke-width="7"/><circle cx="248" cy="145" r="28" fill="#00E5FF" stroke="#18181B" stroke-width="7"/></svg>'),
-        uploaderName: "拼搭狂魔", uploaderAvatar: "🧩", createdAt: Date.now() - 10800000,
+        id: "g3",
+        title: "手作紫芋波波毛线编织斜挎包",
+        description: "纯手工耗时6天钩织的立体泡泡包，软糯治愈，不仅百搭还能装下手机和充电宝，冬日出街必备！",
+        imageUrl: svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#faf5ff"/><path d="M120 180 C120 80, 280 80, 280 180" fill="none" stroke="#7c3aed" stroke-width="12" stroke-dasharray="16 8"/><rect x="90" y="170" width="220" height="170" rx="36" fill="#a855f7" stroke="#1e1333" stroke-width="8"/><circle cx="140" cy="220" r="16" fill="#e9d5ff"/><circle cx="200" cy="220" r="16" fill="#e9d5ff"/><circle cx="260" cy="220" r="16" fill="#e9d5ff"/><circle cx="170" cy="270" r="16" fill="#e9d5ff"/><circle cx="230" cy="270" r="16" fill="#e9d5ff"/></svg>'),
+        uploaderName: "选手3号·薰衣",
+        uploaderRole: "player",
+        uploaderAvatar: "🦄",
+        createdAt: Date.now() - 10800000,
         ratings: [
-          { raterName: "闪电麦昆", raterAvatar: "⚡", score: 9, reason: "自己拼好的更有心意，摆在客厅超亮眼！" }
+          {
+            raterName: "🤖 AI首席鉴礼官",
+            raterRole: "ai",
+            raterAvatar: "🤖",
+            scores: { practical: 20, creative: 25, purple: 25, surprise: 23 },
+            total: 93,
+            reason: "【AI评析】手作温度无价，香芋紫饱和度极度舒适，创意分直接打满！"
+          }
         ]
       },
       {
-        id: "g4", title: "复古多巴胺小夜灯",
-        description: "三档暖光调节，充电一次能亮一周，晚上拍氛围感照片绝佳道具。",
-        imageUrl: svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#FFE0F0"/><rect x="55" y="55" width="290" height="290" rx="40" fill="#FF3B9A" stroke="#18181B" stroke-width="8"/><polygon points="200,90 275,210 125,210" fill="#FFE600" stroke="#18181B" stroke-width="8" stroke-linejoin="round"/></svg>'),
-        uploaderName: "夜猫子", uploaderAvatar: "🦉", createdAt: Date.now() - 14400000,
+        id: "g4",
+        title: "神秘星空电镀紫保温杯套组",
+        description: "316医用级不锈钢，渐变电镀极光紫，自带温度数显杯盖，冬天暖手暖胃的贴心神器。",
+        imageUrl: svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#f3e8ff"/><rect x="135" y="90" width="130" height="240" rx="24" fill="#6b21a8" stroke="#1e1333" stroke-width="8"/><rect x="150" y="65" width="100" height="35" rx="10" fill="#3b0764" stroke="#1e1333" stroke-width="6"/><circle cx="200" cy="82" r="8" fill="#a855f7"/><rect x="155" y="140" width="90" height="50" rx="10" fill="#1e1333"/><text x="200" y="172" font-size="20" font-weight="bold" fill="#c084fc" text-anchor="middle" font-family="monospace">52°C</text></svg>'),
+        uploaderName: "选手4号·丁香",
+        uploaderRole: "player",
+        uploaderAvatar: "🎀",
+        createdAt: Date.now() - 14400000,
         ratings: [
-          { raterName: "阿橘", raterAvatar: "🐱", score: 7, reason: "颜色很撞色很可爱，就是体积稍微有点小巧。" }
+          {
+            raterName: "🤖 AI首席鉴礼官",
+            raterRole: "ai",
+            raterAvatar: "🤖",
+            scores: { practical: 25, creative: 20, purple: 24, surprise: 20 },
+            total: 89,
+            reason: "【AI评析】经典不会出错的保温杯，虽然惊喜度欠奉，但保温52度是真的很懂养生。"
+          }
         ]
       }
     ];
 
-    var gifts = safeStorageGet("gift_party_demo_gifts", SAMPLE_GIFTS);
-    var profile = safeStorageGet("gift_party_demo_profile", { name: "", avatar: "🐱" });
-    var state = { tab: "feed", sort: "latest", search: "", score: 8, uploadImg: "", pendingFn: null };
+    var gifts = safeStorageGet("purple_gift_party_gifts_v2", SAMPLE_GIFTS);
+    var profile = safeStorageGet("purple_gift_party_profile_v2", { name: "", avatar: "🔮", role: "judge" });
+    var state = {
+      tab: "feed",
+      sort: "score",
+      search: "",
+      scores: { practical: 22, creative: 23, purple: 24, surprise: 22 },
+      uploadImg: "",
+      pendingFn: null
+    };
 
-    function saveGifts() { safeStorageSet("gift_party_demo_gifts", gifts); }
-    function avg(g) { return g.ratings.length ? (g.ratings.reduce(function(s,r){return s+r.score;},0)/g.ratings.length).toFixed(1) : "待评"; }
-    function avgNum(g) { return g.ratings.length ? g.ratings.reduce(function(s,r){return s+r.score;},0)/g.ratings.length : 0; }
+    function saveGifts() { safeStorageSet("purple_gift_party_gifts_v2", gifts); }
+
+    // 计算分数的综合逻辑：
+    // 场外+AI 占 70%
+    // 选手互评 占 30%
+    function calcGiftStats(g) {
+      var judgeScores = [];
+      var playerScores = [];
+      (g.ratings || []).forEach(function(r) {
+        var s = typeof r.total === "number" ? r.total : (r.score ? r.score * 10 : 80);
+        if (r.raterRole === "player") {
+          playerScores.push(s);
+        } else {
+          // ai 或 judge
+          judgeScores.push(s);
+        }
+      });
+
+      var avgJudge = judgeScores.length ? (judgeScores.reduce(function(a,b){return a+b;},0) / judgeScores.length) : null;
+      var avgPlayer = playerScores.length ? (playerScores.reduce(function(a,b){return a+b;},0) / playerScores.length) : null;
+
+      var finalScore = 0;
+      if (avgJudge !== null && avgPlayer !== null) {
+        finalScore = avgJudge * 0.7 + avgPlayer * 0.3;
+      } else if (avgJudge !== null) {
+        finalScore = avgJudge;
+      } else if (avgPlayer !== null) {
+        finalScore = avgPlayer;
+      } else {
+        finalScore = 0;
+      }
+
+      return {
+        judgeCount: judgeScores.length,
+        playerCount: playerScores.length,
+        avgJudge: avgJudge !== null ? avgJudge.toFixed(1) : "待评",
+        avgPlayer: avgPlayer !== null ? avgPlayer.toFixed(1) : "待评",
+        finalScoreNum: finalScore,
+        finalScore: finalScore > 0 ? finalScore.toFixed(1) : "待评"
+      };
+    }
+
     function toast(msg) {
       var el = document.getElementById("toast");
       el.textContent = "✨ " + msg;
       el.style.display = "block";
       setTimeout(function() { el.style.display = "none"; }, 2400);
     }
+
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function selectRole(r) {
+      profile.role = r;
+      document.getElementById("roleJudgeBtn").style.background = r === "judge" ? "#d8b4fe" : "#fff";
+      document.getElementById("rolePlayerBtn").style.background = r === "player" ? "#fed7aa" : "#fff";
+      var input = document.getElementById("nickInput");
+      if (r === "player" && (!input.value || input.value.indexOf("评委") !== -1)) {
+        input.value = PLAYER_NAMES[Math.floor(Math.random()*PLAYER_NAMES.length)];
+      } else if (r === "judge" && (!input.value || input.value.indexOf("选手") !== -1)) {
+        input.value = JUDGE_NAMES[Math.floor(Math.random()*JUDGE_NAMES.length)];
+      }
+    }
 
     function ensureProfile(fn) {
       if (profile.name) { fn(); return; }
       state.pendingFn = fn;
       renderAvatarGrid();
-      document.getElementById("nickInput").value = RANDOM_NAMES[Math.floor(Math.random()*RANDOM_NAMES.length)];
+      selectRole(profile.role || "judge");
       openModal("profileModal");
     }
 
     function renderAvatarGrid() {
       document.getElementById("avatarGrid").innerHTML = AVATARS.map(function(a) {
-        return '<button type="button" onclick="profile.avatar=\'' + a + '\';renderAvatarGrid()" style="height:40px;border-radius:10px;border:2px solid #18181b;font-size:20px;background:' + (profile.avatar===a?'#ffe600':'#fff') + ';cursor:pointer;">' + a + '</button>';
+        return '<button type="button" onclick="profile.avatar=\'' + a + '\';renderAvatarGrid()" style="height:40px;border-radius:10px;border:2px solid #1e1333;font-size:20px;background:' + (profile.avatar===a?'#c084fc':'#fff') + ';cursor:pointer;">' + a + '</button>';
       }).join("");
     }
-    function randomNick() { document.getElementById("nickInput").value = RANDOM_NAMES[Math.floor(Math.random()*RANDOM_NAMES.length)]; }
+
+    function randomNick() {
+      var pool = profile.role === "player" ? PLAYER_NAMES : JUDGE_NAMES;
+      document.getElementById("nickInput").value = pool[Math.floor(Math.random()*pool.length)];
+    }
+
     function saveProfile() {
       var n = document.getElementById("nickInput").value.trim();
-      if (!n) return alert("请输入昵称");
+      if (!n) return alert("请输入昵称或编号");
       profile.name = n;
-      safeStorageSet("gift_party_demo_profile", profile);
+      safeStorageSet("purple_gift_party_profile_v2", profile);
       closeModal("profileModal");
       updateHeader();
-      toast("欢迎入场，" + profile.avatar + " " + profile.name);
+      toast("欢迎入场！身份：" + (profile.role==="player"?"参赛选手":"场外评委") + " " + profile.avatar + " " + profile.name);
       if (state.pendingFn) { var f = state.pendingFn; state.pendingFn = null; f(); }
     }
+
     function updateHeader() {
-      document.getElementById("profileBtn").textContent = profile.name ? (profile.avatar + " " + profile.name) : "👤 设置昵称";
-      document.getElementById("subtitle").textContent = "已收集 " + gifts.length + " 件礼物 · 点击卡片即可评分";
+      var roleText = profile.role === "player" ? "[选手]" : "[评委]";
+      document.getElementById("profileBtn").textContent = profile.name ? (profile.avatar + " " + roleText + " " + profile.name) : "👤 选手/评委身份";
     }
 
     document.getElementById("profileBtn").onclick = function() {
       renderAvatarGrid();
-      document.getElementById("nickInput").value = profile.name || RANDOM_NAMES[0];
+      selectRole(profile.role || "judge");
+      document.getElementById("nickInput").value = profile.name || "";
       openModal("profileModal");
     };
+
     document.getElementById("openUploadBtn").onclick = function() {
       ensureProfile(function() {
         openModal("uploadModal");
       });
     };
+
     document.getElementById("giftFileInput").onchange = function(e) {
       var f = e.target.files[0]; if (!f) return;
       var r = new FileReader();
@@ -362,93 +546,277 @@
       r.readAsDataURL(f);
     };
 
+    // AI 鉴礼官根据描述和标题智能生成点评和维度分数
+    function generateAiReview(title, desc) {
+      var fullText = (title + " " + desc).toLowerCase();
+      var p = 21 + Math.floor(Math.random() * 5); // 21-25
+      var c = 21 + Math.floor(Math.random() * 5);
+      var pu = 22 + Math.floor(Math.random() * 4);
+      var s = 20 + Math.floor(Math.random() * 6);
+
+      if (fullText.indexOf("紫") !== -1 || fullText.indexOf("薰") !== -1 || fullText.indexOf("葡萄") !== -1) pu = 25;
+      if (fullText.indexOf("手作") !== -1 || fullText.indexOf("自己") !== -1 || fullText.indexOf("设计") !== -1) c = 25;
+      if (fullText.indexOf("实用") !== -1 || fullText.indexOf("杯") !== -1 || fullText.indexOf("键盘") !== -1) p = 25;
+
+      var total = p + c + pu + s;
+      var comments = [
+        "【AI鉴礼官评析】紫色氛围拉满！在100元预算内把心意与契合度平衡得非常棒，妥妥的宝藏选品！",
+        "【AI鉴礼官评析】拆箱第一眼极具视觉冲击，完美切合跨年紫色主题，期待今晚它花落谁家！",
+        "【AI鉴礼官评析】既有格调又兼顾了日常使用，选品非常有巧思，在选手互评中绝对是强劲对手！",
+        "【AI鉴礼官评析】多巴胺紫色系直接戳中审美！惊喜度在线，符合高分礼物的所有特质。"
+      ];
+      var reason = comments[Math.floor(Math.random() * comments.length)];
+
+      return {
+        raterName: "🤖 AI首席鉴礼官",
+        raterRole: "ai",
+        raterAvatar: "🤖",
+        scores: { practical: p, creative: c, purple: pu, surprise: s },
+        total: total,
+        reason: reason
+      };
+    }
+
     function submitGift() {
       var title = document.getElementById("giftTitleInput").value.trim();
       var desc = document.getElementById("giftDescInput").value.trim();
-      if (!state.uploadImg) return alert("请先选择礼物图片");
+      if (!state.uploadImg) return alert("请先拍照或上传礼物图片");
       if (!title || !desc) return alert("请填写礼物名称和描述");
-      gifts.unshift({
-        id: "g" + Date.now(), title: title, description: desc, imageUrl: state.uploadImg,
-        uploaderName: profile.name, uploaderAvatar: profile.avatar,
-        createdAt: Date.now(), ratings: []
-      });
+
+      var aiReview = generateAiReview(title, desc);
+      var newGift = {
+        id: "g" + Date.now(),
+        title: title,
+        description: desc,
+        imageUrl: state.uploadImg,
+        uploaderName: profile.name,
+        uploaderRole: profile.role,
+        uploaderAvatar: profile.avatar,
+        createdAt: Date.now(),
+        ratings: [aiReview]
+      };
+
+      gifts.unshift(newGift);
       saveGifts();
       closeModal("uploadModal");
       document.getElementById("giftTitleInput").value = "";
       document.getElementById("giftDescInput").value = "";
       state.uploadImg = "";
-      document.getElementById("uploadPreviewWrap").innerHTML = '<div style="font-size:28px;">📸</div><div style="font-size:13px;font-weight:900;margin-top:4px;">点击拍照或从相册选择</div>';
+      document.getElementById("uploadPreviewWrap").innerHTML = '<div style="font-size:28px;">📷</div><div style="font-size:13px;font-weight:900;margin-top:4px;">点击拍照或上传礼物实物图</div>';
       state.tab = "feed";
       render();
-      toast("礼物发布成功！");
+      toast("礼物提交成功！AI 鉴礼官已打出 " + aiReview.total + " 分！");
     }
 
     function openDetail(id) {
       var g = gifts.find(function(x) { return x.id === id; }); if (!g) return;
-      var mine = profile.name ? g.ratings.find(function(r) { return r.raterName === profile.name; }) : null;
-      state.score = mine ? mine.score : 8;
+      var mine = profile.name ? (g.ratings || []).find(function(r) { return r.raterName === profile.name; }) : null;
+      if (mine && mine.scores) {
+        state.scores = Object.assign({}, mine.scores);
+      } else {
+        state.scores = { practical: 22, creative: 22, purple: 24, surprise: 22 };
+      }
       renderDetail(g, mine ? mine.reason : "");
       openModal("detailModal");
     }
 
+    window.updateDimScore = function(dim, val) {
+      state.scores[dim] = parseInt(val, 10);
+      var total = state.scores.practical + state.scores.creative + state.scores.purple + state.scores.surprise;
+      var totalEl = document.getElementById("currentTotalScore");
+      if (totalEl) totalEl.textContent = total;
+      var valEl = document.getElementById("val_" + dim);
+      if (valEl) valEl.textContent = val + "分";
+    };
+
     function renderDetail(g, reasonVal) {
-      var scoresHtml = [1,2,3,4,5,6,7,8,9,10].map(function(n) {
-        return '<button type="button" class="score-num ' + (state.score===n?'active':'') + '" onclick="state.score=' + n + ';renderDetail(gifts.find(function(x){return x.id===\'' + g.id + '\';}), document.getElementById(\'reasonInput\').value)">' + n + '</button>';
-      }).join("");
-      var chipsHtml = QUICK_REASONS.map(function(q) {
-        return '<button type="button" onclick="var el=document.getElementById(\'reasonInput\');el.value=el.value?el.value+\'，' + q + '\':\'' + q + '\'" style="padding:4px 10px;border-radius:999px;border:1.5px solid #18181b;background:#f4f4f5;font-size:11px;font-weight:700;cursor:pointer;">+ ' + q + '</button>';
-      }).join("");
-      var ratingsHtml = g.ratings.length ? g.ratings.map(function(r) {
-        return '<div class="toy-card" style="padding:10px;border-radius:14px;margin-bottom:8px;box-shadow:2px 2px 0 #18181b;">' +
+      var stats = calcGiftStats(g);
+      var isOwnGift = profile.name && profile.name === g.uploaderName;
+
+      var currentTotal = state.scores.practical + state.scores.creative + state.scores.purple + state.scores.surprise;
+
+      var ratingsHtml = (g.ratings || []).length ? g.ratings.map(function(r) {
+        var roleTag = r.raterRole === "player" ? '<span class="role-tag role-player">选手互评</span>' :
+                      r.raterRole === "ai" ? '<span class="role-tag role-ai">AI鉴礼</span>' :
+                      '<span class="role-tag role-judge">场外评委</span>';
+        var scoreVal = r.total || (r.score ? r.score * 10 : 80);
+        return '<div class="toy-card" style="padding:10px;border-radius:14px;margin-bottom:8px;box-shadow:2px 2px 0 #1e1333;">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
-            '<span style="font-size:12px;font-weight:900;">' + r.raterAvatar + ' ' + r.raterName + '</span>' +
-            '<span style="background:var(--yellow);border:2px solid #18181b;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:900;">' + r.score + ' 分</span>' +
+            '<div style="display:flex;align-items:center;gap:6px;">' +
+              '<span style="font-size:13px;font-weight:900;">' + r.raterAvatar + ' ' + r.raterName + '</span>' +
+              roleTag +
+            '</div>' +
+            '<span style="background:#d8b4fe;border:2px solid #1e1333;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:900;">' + scoreVal + ' 分</span>' +
           '</div>' +
-          '<div style="font-size:13px;color:#3f3f46;">' + r.reason + '</div>' +
+          (r.scores ? ('<div style="font-size:10px;color:#6b21a8;margin-bottom:4px;font-weight:700;">实用 ' + r.scores.practical + ' · 创意 ' + r.scores.creative + ' · 紫色 ' + r.scores.purple + ' · 惊喜 ' + r.scores.surprise + '</div>') : '') +
+          '<div style="font-size:12px;color:#374151;line-height:1.4;">' + r.reason + '</div>' +
         '</div>';
-      }).join("") : '<div style="text-align:center;padding:14px;border:2px dashed #a1a1aa;border-radius:14px;font-size:12px;font-weight:700;color:#71717a;">还没有人打分，快来抢沙发！</div>';
+      }).join("") : '<div style="text-align:center;padding:14px;border:2px dashed #a1a1aa;border-radius:14px;font-size:12px;font-weight:700;color:#71717a;">还没有评分，快来评出高分！</div>';
+
+      var formHtml = "";
+      if (isOwnGift) {
+        formHtml = '<div class="toy-card" style="background:#fef2f2;border-color:#ef4444;padding:12px;margin-bottom:16px;text-align:center;font-weight:900;color:#991b1b;font-size:13px;">⚠️ 赛制规定：选手不能给自己的礼物打分哦！请评选其他3位选手的作品。</div>';
+      } else {
+        formHtml =
+          '<div class="toy-card" style="padding:12px;margin-bottom:16px;background:#fff;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
+              '<div style="font-size:14px;font-weight:900;">⭐ 4维标准打分 (满分100分)</div>' +
+              '<div style="font-size:15px;font-weight:900;background:var(--gold);border:2px solid var(--ink);border-radius:8px;padding:2px 8px;">合计: <span id="currentTotalScore">' + currentTotal + '</span> 分</div>' +
+            '</div>' +
+
+            '<div class="slider-row">' +
+              '<div class="slider-header"><span>🛍️ 实用程度</span><span id="val_practical" class="slider-val">' + state.scores.practical + '分</span></div>' +
+              '<input type="range" min="0" max="25" value="' + state.scores.practical + '" class="dim-slider" oninput="updateDimScore(\'practical\', this.value)" />' +
+              '<div class="dim-desc">是否真正实用，日常使用价值如何（上限25分）</div>' +
+            '</div>' +
+
+            '<div class="slider-row">' +
+              '<div class="slider-header"><span>💡 创意程度</span><span id="val_creative" class="slider-val">' + state.scores.creative + '分</span></div>' +
+              '<input type="range" min="0" max="25" value="' + state.scores.creative + '" class="dim-slider" oninput="updateDimScore(\'creative\', this.value)" />' +
+              '<div class="dim-desc">是否有新意，选品和设计是否有巧思（上限25分）</div>' +
+            '</div>' +
+
+            '<div class="slider-row">' +
+              '<div class="slider-header"><span>👑 紫色契合度</span><span id="val_purple" class="slider-val">' + state.scores.purple + '分</span></div>' +
+              '<input type="range" min="0" max="25" value="' + state.scores.purple + '" class="dim-slider" oninput="updateDimScore(\'purple\', this.value)" />' +
+              '<div class="dim-desc">是否符合紫色主题，主题表达是否到位（上限25分）</div>' +
+            '</div>' +
+
+            '<div class="slider-row">' +
+              '<div class="slider-header"><span>🎁 惊喜程度</span><span id="val_surprise" class="slider-val">' + state.scores.surprise + '分</span></div>' +
+              '<input type="range" min="0" max="25" value="' + state.scores.surprise + '" class="dim-slider" oninput="updateDimScore(\'surprise\', this.value)" />' +
+              '<div class="dim-desc">是否让人眼前一亮，是否有拆礼物的惊喜感（上限25分）</div>' +
+            '</div>' +
+
+            '<textarea id="reasonInput" rows="2" class="search-input" style="width:100%;margin-bottom:10px;resize:none;" placeholder="写下一句走心评价或打分理由...">' + (reasonVal ? reasonVal.replace(/</g,"&lt;") : "") + '</textarea>' +
+            '<button onclick="submitRate(\'' + g.id + '\')" class="toy-btn" style="width:100%;padding:11px;border-radius:12px;background:#c084fc;font-size:14px;">提交本次 4 维度评分</button>' +
+          '</div>';
+      }
 
       document.getElementById("detailContent").innerHTML =
-        '<div style="position:relative;background:#fff;border-bottom:2.5px solid #18181b;">' +
+        '<div style="position:relative;background:#f5f3ff;border-bottom:2.5px solid var(--ink);">' +
           '<img src="' + g.imageUrl + '" style="width:100%;max-height:260px;object-fit:contain;display:block;" />' +
           '<button onclick="closeModal(\'detailModal\')" class="toy-btn" style="position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:999px;background:#fff;">✕</button>' +
-          '<div style="position:absolute;bottom:10px;left:12px;background:var(--yellow);border:2px solid #18181b;border-radius:10px;padding:4px 10px;font-size:13px;font-weight:900;box-shadow:2px 2px 0 #18181b;">' +
-            '⭐ ' + avg(g) + ' / 10 分 (' + g.ratings.length + '人)' +
+          '<div style="position:absolute;bottom:10px;left:12px;background:var(--gold);border:2px solid var(--ink);border-radius:10px;padding:4px 10px;font-size:13px;font-weight:900;box-shadow:2px 2px 0 var(--ink);">' +
+            '🏆 最终加权分: ' + stats.finalScore + ' 分' +
           '</div>' +
         '</div>' +
         '<div style="padding:16px;">' +
-          '<div style="font-size:12px;font-weight:800;color:#52525b;">来自 ' + g.uploaderAvatar + ' ' + g.uploaderName + '</div>' +
-          '<h2 style="margin:6px 0;font-size:20px;font-weight:900;">' + g.title + '</h2>' +
-          '<p style="margin:0 0 14px;font-size:13px;line-height:1.5;color:#3f3f46;">' + g.description + '</p>' +
-          '<div class="toy-card" style="padding:12px;margin-bottom:16px;">' +
-            '<div style="font-size:13px;font-weight:900;">❤️ 给这件礼物打分 (1–10分)</div>' +
-            '<div class="score-grid">' + scoresHtml + '</div>' +
-            '<div style="background:var(--yellow);border:2px solid #18181b;border-radius:10px;padding:6px;text-align:center;font-size:12px;font-weight:900;margin-bottom:10px;">' +
-              SCORE_TEXT[state.score] +
-            '</div>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">' + chipsHtml + '</div>' +
-            '<textarea id="reasonInput" rows="2" class="search-input" style="width:100%;margin-bottom:10px;resize:none;" placeholder="说说你为什么给这个分数...">' + (reasonVal ? reasonVal.replace(/</g,"&lt;") : "") + '</textarea>' +
-            '<button onclick="submitRate(\'' + g.id + '\')" class="toy-btn" style="width:100%;padding:10px;border-radius:12px;background:var(--lime);font-size:14px;">提交 ' + state.score + ' 分评价</button>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            '<span style="font-size:12px;font-weight:800;color:#6b21a8;">来自 ' + (g.uploaderRole==="player"?"[选手]":"[创作者]") + ' ' + g.uploaderAvatar + ' ' + g.uploaderName + '</span>' +
+            '<span style="font-size:11px;color:#6b7280;font-weight:700;">价值100元内 · 紫色主题</span>' +
           '</div>' +
-          '<div style="font-size:13px;font-weight:900;margin-bottom:8px;">大家的评分与理由 (' + g.ratings.length + ')</div>' +
+          '<h2 style="margin:6px 0;font-size:20px;font-weight:900;">' + g.title + '</h2>' +
+          '<p style="margin:0 0 14px;font-size:13px;line-height:1.5;color:#374151;">' + g.description + '</p>' +
+
+          '<div class="toy-card" style="background:#f3e8ff;padding:10px 12px;margin-bottom:14px;display:flex;justify-content:space-around;text-align:center;">' +
+            '<div><div style="font-size:10px;color:#6b21a8;font-weight:900;">场外评委+AI (70%)</div><div style="font-size:15px;font-weight:900;color:var(--purple-dark);">' + stats.avgJudge + ' 分</div></div>' +
+            '<div style="border-right:1.5px dashed #c084fc;"></div>' +
+            '<div><div style="font-size:10px;color:#ea580c;font-weight:900;">选手互评 (30%)</div><div style="font-size:15px;font-weight:900;color:#c2410c;">' + stats.avgPlayer + ' 分</div></div>' +
+            '<div style="border-right:1.5px dashed #c084fc;"></div>' +
+            '<div><div style="font-size:10px;color:#1e1333;font-weight:900;">最终综合总分</div><div style="font-size:16px;font-weight:900;color:#7c3aed;">' + stats.finalScore + '</div></div>' +
+          '</div>' +
+
+          formHtml +
+
+          '<div style="font-size:13px;font-weight:900;margin-bottom:8px;">评审团意见与打分记录 (' + (g.ratings||[]).length + ')</div>' +
           ratingsHtml +
         '</div>';
     }
 
     function submitRate(giftId) {
       var reasonEl = document.getElementById("reasonInput");
-      var reason = reasonEl.value.trim();
-      if (!reason) return alert("请写一句评分理由~");
+      var reason = reasonEl ? reasonEl.value.trim() : "";
+      if (!reason) return alert("请写一句评分理由或者给选手的建议~");
+
       ensureProfile(function() {
         var g = gifts.find(function(x) { return x.id === giftId; });
+        if (profile.name === g.uploaderName) {
+          return alert("赛制规定：选手不能给自己打分！");
+        }
+
+        var total = state.scores.practical + state.scores.creative + state.scores.purple + state.scores.surprise;
+        var entry = {
+          raterName: profile.name,
+          raterRole: profile.role,
+          raterAvatar: profile.avatar,
+          scores: {
+            practical: state.scores.practical,
+            creative: state.scores.creative,
+            purple: state.scores.purple,
+            surprise: state.scores.surprise
+          },
+          total: total,
+          reason: reason
+        };
+
+        g.ratings = g.ratings || [];
         var idx = g.ratings.findIndex(function(r) { return r.raterName === profile.name; });
-        var entry = { raterName: profile.name, raterAvatar: profile.avatar, score: state.score, reason: reason };
-        if (idx >= 0) g.ratings[idx] = entry; else g.ratings.unshift(entry);
+        if (idx >= 0) g.ratings[idx] = entry; else g.ratings.push(entry);
+
         saveGifts();
         renderDetail(g, reason);
         render();
-        toast("已打出 " + state.score + " 分！");
+        toast("打分成功！总分：" + total + " 分");
       });
+    }
+
+    function renderRulesTab() {
+      return '<div class="toy-card" style="padding:16px;background:#fff;">' +
+        '<div style="text-align:center;margin-bottom:12px;">' +
+          '<span style="background:#7c3aed;color:#fff;font-weight:900;font-size:11px;padding:3px 8px;border-radius:999px;">跨年夜专属赛制</span>' +
+          '<h2 style="margin:6px 0;font-size:20px;font-weight:900;color:var(--purple-dark);">紫色礼物交换赛制说明</h2>' +
+          '<div style="font-size:12px;color:#6b21a8;font-weight:800;">4位选手 × 4位场外评委 + AI鉴礼 · 最终只评出 1 个第一名</div>' +
+        '</div>' +
+
+        '<div class="toy-card" style="background:#f5f3ff;padding:12px;margin-bottom:12px;">' +
+          '<div style="font-size:13px;font-weight:900;color:var(--purple-dark);margin-bottom:6px;">🎁 参赛设定与要求</div>' +
+          '<ul style="margin:0;padding-left:18px;font-size:12px;line-height:1.6;color:#374151;font-weight:700;">' +
+            '<li><b>选手阵容</b>：4位参赛选手</li>' +
+            '<li><b>评审阵容</b>：4位场外评委 + 🤖 AI首席鉴礼官</li>' +
+            '<li><b>礼物规格</b>：价值 100 元以内，且严格契合紫色主题</li>' +
+            '<li><b>荣耀奖项</b>：全场只决出 1 个最高总分第 1 名！</li>' +
+          '</ul>' +
+        '</div>' +
+
+        '<div class="toy-card" style="background:#faf5ff;padding:12px;margin-bottom:12px;">' +
+          '<div style="font-size:13px;font-weight:900;color:var(--purple-dark);margin-bottom:6px;">⚖️ 最终评分权重机制</div>' +
+          '<div style="background:#fed7aa;border:2px solid var(--ink);border-radius:10px;padding:8px;font-weight:900;font-size:13px;text-align:center;margin-bottom:8px;">' +
+            '最终总分 = (场外评委+AI平均分) × 70% + (选手互评平均分) × 30%' +
+          '</div>' +
+          '<ul style="margin:0;padding-left:18px;font-size:12px;line-height:1.6;color:#374151;font-weight:700;">' +
+            '<li><b>场外及AI评委 (占70%)</b>：为每份礼物打分，取算术平均分。</li>' +
+            '<li><b>选手互评 (占30%)</b>：4位选手互相评其余3份礼物，<b>不可给自己礼物打分</b>，取平均分。</li>' +
+          '</ul>' +
+        '</div>' +
+
+        '<div class="toy-card" style="background:#f3e8ff;padding:12px;margin-bottom:12px;">' +
+          '<div style="font-size:13px;font-weight:900;color:var(--purple-dark);margin-bottom:8px;">⭐ 统一打分标准 (4个维度 · 各25分 · 满分100)</div>' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;font-weight:800;">' +
+            '<div style="background:#fff;padding:8px;border-radius:10px;border:1.5px solid var(--ink);">' +
+              '<div style="color:#7c3aed;">🛍️ 实用程度 (25分)</div><div style="color:#6b7280;margin-top:2px;">是否真正实用，日常使用价值如何</div>' +
+            '</div>' +
+            '<div style="background:#fff;padding:8px;border-radius:10px;border:1.5px solid var(--ink);">' +
+              '<div style="color:#7c3aed;">💡 创意程度 (25分)</div><div style="color:#6b7280;margin-top:2px;">是否有新意，选品和设计是否有巧思</div>' +
+            '</div>' +
+            '<div style="background:#fff;padding:8px;border-radius:10px;border:1.5px solid var(--ink);">' +
+              '<div style="color:#7c3aed;">👑 紫色契合度 (25分)</div><div style="color:#6b7280;margin-top:2px;">是否符合紫色主题，主题表达是否到位</div>' +
+            '</div>' +
+            '<div style="background:#fff;padding:8px;border-radius:10px;border:1.5px solid var(--ink);">' +
+              '<div style="color:#7c3aed;">🎁 惊喜程度 (25分)</div><div style="color:#6b7280;margin-top:2px;">是否眼前一亮，是否有拆礼物的惊喜感</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="toy-card" style="background:#fffbeb;padding:12px;">' +
+          '<div style="font-size:13px;font-weight:900;color:#92400e;margin-bottom:4px;">🔔 温馨提醒</div>' +
+          '<div style="font-size:12px;line-height:1.6;color:#78350f;font-weight:700;">' +
+            '• 请大家认真打分，公平公正。<br/>' +
+            '• 拆礼物前可先展示外观，拆礼物后统一进行多维度打分。<br/>' +
+            '• 祝大家交换到最心动的紫色礼物，跨年快乐，紫气东来！' +
+          '</div>' +
+        '</div>' +
+      '</div>';
     }
 
     function render() {
@@ -457,75 +825,105 @@
         btn.classList.toggle("active", btn.dataset.tab === state.tab);
       });
       var main = document.getElementById("mainView");
+
       if (state.tab === "feed") {
         var list = gifts.filter(function(g) {
           return (!state.search || g.title.indexOf(state.search) !== -1 || g.description.indexOf(state.search) !== -1);
         });
-        if (state.sort === "score") list = list.slice().sort(function(a,b) { return avgNum(b) - avgNum(a); });
-        else if (state.sort === "popular") list = list.slice().sort(function(a,b) { return b.ratings.length - a.ratings.length; });
-        else list = list.slice().sort(function(a,b) { return b.createdAt - a.createdAt; });
+
+        // 排序
+        if (state.sort === "score") {
+          list = list.slice().sort(function(a,b) { return calcGiftStats(b).finalScoreNum - calcGiftStats(a).finalScoreNum; });
+        } else if (state.sort === "popular") {
+          list = list.slice().sort(function(a,b) { return (b.ratings||[]).length - (a.ratings||[]).length; });
+        } else {
+          list = list.slice().sort(function(a,b) { return b.createdAt - a.createdAt; });
+        }
+
+        var topId = (gifts.slice().sort(function(a,b) { return calcGiftStats(b).finalScoreNum - calcGiftStats(a).finalScoreNum; })[0] || {}).id;
 
         main.innerHTML =
+          '<div class="toy-card" style="background:#c084fc;padding:12px 14px;margin-bottom:12px;color:var(--ink);display:flex;justify-content:space-between;align-items:center;">' +
+            '<div>' +
+              '<div style="font-weight:900;font-size:14px;">✨ 跨年夜紫色限定赛道</div>' +
+              '<div style="font-size:11px;font-weight:700;opacity:0.85;">4位选手 · 4位场外评委+AI (70%) · 选手互评 (30%)</div>' +
+            '</div>' +
+            '<button onclick="state.tab=\'rules\';render()" class="toy-btn" style="background:#fff;padding:4px 8px;border-radius:10px;font-size:11px;">📜 规则</button>' +
+          '</div>' +
           '<div class="controls">' +
-            '<input class="search-input" value="' + state.search + '" oninput="state.search=this.value;render()" placeholder="搜索礼物名称或描述..." />' +
+            '<input class="search-input" value="' + state.search + '" oninput="state.search=this.value;render()" placeholder="搜索紫色礼物名称或描述..." />' +
             '<div class="sort-group">' +
+              '<button class="sort-btn ' + (state.sort==='score'?'active':'') + '" onclick="state.sort=\'score\';render()">总分榜</button>' +
               '<button class="sort-btn ' + (state.sort==='latest'?'active':'') + '" onclick="state.sort=\'latest\';render()">最新</button>' +
-              '<button class="sort-btn ' + (state.sort==='score'?'active':'') + '" onclick="state.sort=\'score\';render()">高分</button>' +
               '<button class="sort-btn ' + (state.sort==='popular'?'active':'') + '" onclick="state.sort=\'popular\';render()">热评</button>' +
             '</div>' +
           '</div>' +
           '<div class="grid">' +
             list.map(function(g) {
+              var st = calcGiftStats(g);
+              var isFirst = g.id === topId && st.finalScoreNum > 0;
               return '<article class="toy-card gift-card" onclick="openDetail(\'' + g.id + '\')">' +
                 '<div class="gift-img-wrap">' +
                   '<img src="' + g.imageUrl + '" alt="' + g.title + '" />' +
-                  '<div class="score-badge">⭐ ' + avg(g) + '</div>' +
+                  (isFirst ? '<div class="first-crown">👑 暂列第1</div>' : '') +
+                  '<div class="score-badge">⭐ ' + st.finalScore + '</div>' +
                 '</div>' +
                 '<div class="gift-body">' +
                   '<div>' +
                     '<h2 class="gift-title">' + g.title + '</h2>' +
-                    '<p class="gift-desc">' + (g.ratings[0] ? ('💬 “' + g.ratings[0].reason + '”') : g.description) + '</p>' +
+                    '<p class="gift-desc">' + (g.ratings && g.ratings[0] ? ('💬 ' + g.ratings[0].reason) : g.description) + '</p>' +
                   '</div>' +
                   '<div class="gift-footer">' +
                     '<span>' + g.uploaderAvatar + ' ' + g.uploaderName + '</span>' +
-                    '<span style="color:var(--pink);">❤️ ' + g.ratings.length + '</span>' +
+                    '<span style="color:#7c3aed;">评 ' + (g.ratings||[]).length + ' 次</span>' +
                   '</div>' +
                 '</div>' +
               '</article>';
             }).join("") +
           '</div>';
       } else if (state.tab === "rank") {
-        var ranked = gifts.slice().sort(function(a,b) { return (avgNum(b) - avgNum(a)) || (b.ratings.length - a.ratings.length); });
+        var ranked = gifts.slice().sort(function(a,b) {
+          return (calcGiftStats(b).finalScoreNum - calcGiftStats(a).finalScoreNum) || ((b.ratings||[]).length - (a.ratings||[]).length);
+        });
+
         main.innerHTML =
-          '<div class="toy-card" style="background:var(--cyan);padding:14px;margin-bottom:14px;">' +
-            '<h2 style="margin:0;font-size:18px;font-weight:900;">🏆 实时潮玩人气榜</h2>' +
-            '<div style="font-size:12px;font-weight:700;margin-top:2px;">按大家打出的 1-10 分平均分实时排名</div>' +
+          '<div class="toy-card" style="background:linear-gradient(135deg, #c084fc, #a855f7);color:#fff;padding:16px;margin-bottom:14px;border-color:var(--ink);">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+              '<div>' +
+                '<h2 style="margin:0;font-size:18px;font-weight:900;">🏆 跨年夜终极大榜 (唯一第1名)</h2>' +
+                '<div style="font-size:11px;font-weight:700;margin-top:4px;opacity:0.9;">总分 = (场外+AI均分) × 70% + (选手互评均分) × 30%</div>' +
+              '</div>' +
+              '<div style="font-size:32px;">👑</div>' +
+            '</div>' +
           '</div>' +
-          ranked.map(function(g,i) {
-            return '<div class="toy-card" onclick="openDetail(\'' + g.id + '\')" style="padding:10px;display:flex;align-items:center;gap:10px;margin-bottom:10px;cursor:pointer;">' +
-              '<div style="width:34px;height:34px;border-radius:10px;border:2px solid #18181b;background:' + (i===0?'var(--yellow)':i===1?'#e4e4e7':'#fff') + ';display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;">' + (i===0?'👑':i+1) + '</div>' +
-              '<img src="' + g.imageUrl + '" style="width:56px;height:56px;border-radius:10px;border:2px solid #18181b;object-fit:cover;flex-shrink:0;" />' +
+          ranked.map(function(g, i) {
+            var st = calcGiftStats(g);
+            var isWinner = i === 0 && st.finalScoreNum > 0;
+            return '<div class="toy-card" onclick="openDetail(\'' + g.id + '\')" style="padding:12px;display:flex;align-items:center;gap:10px;margin-bottom:10px;cursor:pointer;' + (isWinner?'background:#fffbeb;border:3px solid #7c3aed;':'') + '">' +
+              '<div style="width:38px;height:38px;border-radius:12px;border:2px solid var(--ink);background:' + (i===0?'var(--gold)':i===1?'#e9d5ff':'#fff') + ';display:flex;align-items:center;justify-content:center;font-weight:900;font-size:' + (i===0?'20px':'15px') + ';flex-shrink:0;">' +
+                (i===0?'👑':i+1) +
+              '</div>' +
+              '<img src="' + g.imageUrl + '" style="width:58px;height:58px;border-radius:12px;border:2px solid var(--ink);object-fit:cover;flex-shrink:0;background:#faf5ff;" />' +
               '<div style="min-width:0;flex:1;">' +
                 '<div style="font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + g.title + '</div>' +
-                '<div style="font-size:11px;font-weight:700;color:#71717a;">' + g.uploaderAvatar + ' ' + g.uploaderName + ' · ' + g.ratings.length + ' 人打分</div>' +
+                '<div style="font-size:11px;font-weight:700;color:#6b21a8;margin-top:2px;">' + g.uploaderAvatar + ' ' + g.uploaderName + '</div>' +
+                '<div style="font-size:10px;color:#6b7280;margin-top:2px;">场外+AI: ' + st.avgJudge + ' | 选手互评: ' + st.avgPlayer + '</div>' +
               '</div>' +
-              '<div style="background:var(--pink);color:#fff;border:2px solid #18181b;border-radius:10px;padding:4px 10px;font-weight:900;">' + avg(g) + '</div>' +
+              '<div style="text-align:right;flex-shrink:0;">' +
+                '<div style="background:#7c3aed;color:#fff;border:2px solid var(--ink);border-radius:10px;padding:4px 8px;font-weight:900;font-size:14px;">' + st.finalScore + '</div>' +
+                '<div style="font-size:10px;font-weight:800;color:#6b7280;margin-top:2px;">' + (g.ratings||[]).length + '人评</div>' +
+              '</div>' +
             '</div>';
           }).join("");
-      } else {
-        main.innerHTML =
-          '<div class="toy-card" style="background:var(--yellow);padding:26px 18px;text-align:center;">' +
-            '<div style="font-size:56px;margin-bottom:8px;">🎲</div>' +
-            '<h2 style="margin:0;font-size:22px;font-weight:900;">手气盲盒抽签机</h2>' +
-            '<p style="font-size:12px;font-weight:700;margin:8px 0 18px;">随机抽取一件礼物，立刻开启 1-10 分点评！</p>' +
-            '<button onclick="openDetail(gifts[Math.floor(Math.random()*gifts.length)].id)" class="toy-btn" style="background:var(--lime);padding:12px 24px;border-radius:16px;font-size:15px;">🎁 抽一个去打分！</button>' +
-          '</div>';
+      } else if (state.tab === "rules") {
+        main.innerHTML = renderRulesTab();
       }
     }
 
     document.querySelectorAll(".nav-btn[data-tab]").forEach(function(btn) {
       btn.onclick = function() { state.tab = btn.dataset.tab; render(); };
     });
+
     render();
   </script>
 </body>
