@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>盲盒礼物大赏 · 潮玩评分派对</title>
+  <style>
+    :root {
+      --bg: #fffdf5;
+      --ink: #18181b;
+      --yellow: #ffe600;
+      --pink: #ff3b9a;
+      --cyan: #00e5ff;
+      --lime: #b8ff00;
+      --purple: #8b5cf6;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(#d4d4d8 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      padding-bottom: 88px;
+    }
+    .toy-card {
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      background: #fff;
+      border-radius: 18px;
+    }
+    .toy-btn {
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+      font-weight: 900;
+      transition: transform 0.08s, box-shadow 0.08s;
+      user-select: none;
+    }
+    .toy-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 253, 245, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2.5px solid var(--ink);
+      padding: 10px 14px;
+    }
+    .header-inner {
+      max-width: 600px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .logo-box {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--yellow); border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; transform: rotate(-4deg); flex-shrink: 0;
+    }
+    .container { max-width: 600px; margin: 0 auto; padding: 14px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .search-input {
+      flex: 1; min-width: 170px; padding: 10px 12px;
+      border: 2px solid var(--ink); border-radius: 12px;
+      font-size: 14px; font-weight: 700; background: #fff; outline: none;
+    }
+    .sort-group { display: flex; gap: 6px; }
+    .sort-btn {
+      padding: 8px 12px; border: 2px solid var(--ink); border-radius: 12px;
+      font-size: 12px; font-weight: 900; background: #fff; cursor: pointer;
+    }
+    .sort-btn.active { background: var(--yellow); box-shadow: 2px 2px 0 var(--ink); }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .gift-card { overflow: hidden; display: flex; flex-direction: column; cursor: pointer; }
+    .gift-img-wrap {
+      position: relative; aspect-ratio: 1/1; background: #fafafa;
+      border-bottom: 2.5px solid var(--ink); overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gift-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .score-badge {
+      position: absolute; top: 8px; right: 8px;
+      background: var(--yellow); border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink); border-radius: 8px;
+      padding: 2px 7px; font-size: 12px; font-weight: 900;
+    }
+    .gift-body { padding: 10px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+    .gift-title { font-size: 14px; font-weight: 900; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gift-desc {
+      font-size: 11px; color: #52525b; margin: 0; line-height: 1.4;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .gift-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 6px; border-top: 1px dashed #e4e4e7; font-size: 11px; font-weight: 800;
+    }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 25;
+      background: #fff; border-top: 2.5px solid var(--ink);
+      padding: 8px 14px max(8px, env(safe-area-inset-bottom));
+    }
+    .bottom-nav-inner {
+      max-width: 500px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    }
+    .nav-btn {
+      padding: 7px 4px; border-radius: 12px; border: 2px solid transparent;
+      background: transparent; font-size: 11px; font-weight: 900;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+      color: #71717a;
+    }
+    .nav-btn.active { background: var(--yellow); border-color: var(--ink); color: var(--ink); }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 40;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+      .modal-sheet { border: 3px solid var(--ink) !important; border-radius: 24px !important; }
+    }
+    .modal-sheet {
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+      background: var(--bg); border-top: 3px solid var(--ink); border-radius: 24px 24px 0 0;
+      padding: 18px;
+    }
+    .score-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0; }
+    .score-num {
+      height: 42px; border-radius: 12px; border: 2px solid var(--ink);
+      background: #fafafa; font-weight: 900; font-size: 15px; cursor: pointer;
+    }
+    .score-num.active { background: var(--pink); color: #fff; box-shadow: 2px 2px 0 var(--ink); transform: translateY(-2px); }
+    .toast {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 60;
+      background: var(--ink); color: var(--yellow); border: 2px solid var(--yellow);
+      padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 900;
+      display: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    #errorBox {
+      display: none; margin: 12px; padding: 12px; background: #fee2e2;
+      border: 2px solid #ef4444; border-radius: 12px; font-size: 12px; color: #991b1b;
+    }
+  </style>
+</head>
+<body>
+  <div id="errorBox"></div>
+  <div id="toast" class="toast"></div>
+
+  <header>
+    <div class="header-inner">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        <div class="logo-box">🎁</div>
+        <div style="min-width:0;">
+          <div style="font-size:16px;font-weight:900;line-height:1.2;">盲盒礼物大赏</div>
+          <div id="subtitle" style="font-size:11px;font-weight:700;color:#71717a;">1-10分打分 · 点击礼物即可评</div>
+        </div>
+      </div>
+      <button id="profileBtn" class="toy-btn" style="background:#fff;padding:6px 10px;border-radius:12px;font-size:12px;">
+        👤 设置昵称
+      </button>
+    </div>
+  </header>
+
+  <main class="container" id="mainView"></main>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="feed">🔥<span>广场</span></button>
+      <button class="nav-btn" data-tab="rank">🏆<span>榜单</span></button>
+      <button class="nav-btn" data-tab="gacha">🎲<span>盲盒</span></button>
+      <button id="openUploadBtn" class="toy-btn" style="background:var(--lime);border-radius:12px;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;">
+        ➕<span>传礼物</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Profile Modal -->
+  <div id="profileModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:18px;font-weight:900;">设置你的派对身份</h3>
+        <button onclick="closeModal('profileModal')" class="toy-btn" style="background:#fff;width:32px;height:32px;border-radius:999px;">✕</button>
+      </div>
+      <div style="font-size:12px;font-weight:900;margin-bottom:8px;">选一个潮玩头像</div>
+      <div id="avatarGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px;"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-size:12px;font-weight:900;">你的昵称</span>
+        <button type="button" onclick="randomNick()" style="border:none;background:none;color:var(--pink);font-weight:900;font-size:12px;cursor:pointer;">🎲 随机一个</button>
+      </div>
+      <input id="nickInput" class="search-input" style="width:100%;margin-bottom:14px;" placeholder="输入你的名字或外号" maxlength="20" />
+      <button onclick="saveProfile()" class="toy-btn" style="width:100%;padding:12px;border-radius:14px;background:var(--lime);font-size:15px;">确认进入派对！</button>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <div id="uploadModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:18px;font-weight:900;">🎁 上传我的礼物</h3>
+        <button onclick="closeModal('uploadModal')" class="toy-btn" style="background:#fff;width:32px;height:32px;border-radius:999px;">✕</button>
+      </div>
+      <input type="file" id="giftFileInput" accept="image/*" style="display:none;" />
+      <div onclick="document.getElementById('giftFileInput').click()" class="toy-card" style="border-style:dashed;padding:16px;text-align:center;cursor:pointer;margin-bottom:12px;">
+        <div id="uploadPreviewWrap">
+          <div style="font-size:28px;">📸</div>
+          <div style="font-size:13px;font-weight:900;margin-top:4px;">点击拍照或从相册选择</div>
+        </div>
+      </div>
+      <input id="giftTitleInput" class="search-input" style="width:100%;margin-bottom:10px;" placeholder="礼物名称（例如：限定猫咪摆件）" maxlength="40" />
+      <textarea id="giftDescInput" rows="3" class="search-input" style="width:100%;margin-bottom:12px;resize:none;" placeholder="介绍一下这件礼物的亮点或背后故事..." maxlength="300"></textarea>
+      <button onclick="submitGift()" class="toy-btn" style="width:100%;padding:12px;border-radius:14px;background:var(--pink);color:#fff;font-size:15px;">🚀 发布到礼物广场</button>
+    </div>
+  </div>
+
+  <!-- Detail & Rating Modal -->
+  <div id="detailModal" class="modal-backdrop">
+    <div class="modal-sheet" id="detailContent" style="padding:0;"></div>
+  </div>
+
+  <script>
+    window.onerror = function(msg, url, line) {
+      var box = document.getElementById('errorBox');
+      if (box) {
+        box.style.display = 'block';
+        box.textContent = '页面脚本异常: ' + msg + ' (行 ' + line + ')';
+      }
+    };
+
+    function safeStorageGet(key, defVal) {
+      try {
+        var v = localStorage.getItem(key);
+        return v ? JSON.parse(v) : defVal;
+      } catch(e) {
+        return defVal;
+      }
+    }
+
+    function safeStorageSet(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch(e) {}
+    }
+
+    var AVATARS = ["🐱","🐶","🦊","🐰","🐼","🐸","🦄","👾","🧸","🤖","🦖","🐥"];
+    var RANDOM_NAMES = ["欧气锦鲤","暴富小熊","快乐修狗","摸鱼冠军","芝士波波","霓虹小猫"];
+    var QUICK_REASONS = ["颜值太高了！","实用性拉满","我也想抽到这个","笑死，年度显眼包","创意和心意满分"];
+    var SCORE_TEXT = {
+      1:"1分 · 抽象派整活冠军",2:"2分 · 勇气可嘉的礼物",3:"3分 · 哈哈哈有点意思",
+      4:"4分 · 勉强及格线边缘",5:"5分 · 中规中矩不出错",6:"6分 · 还可以，挺不错",
+      7:"7分 · 很实用，会喜欢！",8:"8分 · 相当优秀，好眼光",9:"9分 · 惊艳！差点就满分",
+      10:"10分 · 神仙礼物，立刻想抢走！"
+    };
+
+    var svgUri = function(svg) { return "data:image/svg+xml;utf8," + encodeURIComponent(svg); };
+    var SAMPLE_GIFTS = [
+      {
+        id: "g1", title: "招财猫限定手办盲盒",
+        description: "拆开直接惊呼！自带闪粉涂装和隐藏款小铃铛，摆在工位上每天吸欧气。",
+        imageUrl: svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#FFF3B0"/><circle cx="200" cy="200" r="150" fill="#FF3B9A" stroke="#18181B" stroke-width="8"/><rect x="130" y="130" width="140" height="160" rx="24" fill="#FFE600" stroke="#18181B" stroke-width="8"/><circle cx="170" cy="195" r="14" fill="#18181B"/><circle cx="230" cy="195" r="14" fill="#18181B"/><path d="M175 235 Q200 260 225 235" fill="none" stroke="#18181B" stroke-width="8" stroke-linecap="round"/></svg>'),
+        uploaderName: "阿橘", uploaderAvatar: "🐱", createdAt: Date.now() - 3600000,
+        ratings: [
+          { raterName: "可乐气泡", raterAvatar: "🥤", score: 9, reason: "配色太潮了，我也想抽一个放显示器旁边！" },
+          { raterName: "摸鱼大王", raterAvatar: "👾", score: 10, reason: "盲盒开出隐藏款必须满分，欧皇本皇！" }
+        ]
+      },
+      {
+        id: "g2", title: "像素波普陶瓷马克杯",
+        description: "420ml 大容量，双层隔热不烫手，杯身还有立体笑脸浮雕，早八续命神器。",
+        imageUrl: svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#D4F5FF"/><rect x="60" y="60" width="280" height="280" rx="36" fill="#00E5FF" stroke="#18181B" stroke-width="8"/><rect x="125" y="140" width="130" height="145" rx="20" fill="#FFFFFF" stroke="#18181B" stroke-width="8"/><circle cx="190" cy="212" r="28" fill="#FFE600" stroke="#18181B" stroke-width="6"/></svg>'),
+        uploaderName: "拿铁不加糖", uploaderAvatar: "☕", createdAt: Date.now() - 7200000,
+        ratings: [
+          { raterName: "阿橘", raterAvatar: "🐱", score: 8, reason: "日常每天都能用到，颜值和实用性都在线。" }
+        ]
+      },
+      {
+        id: "g3", title: "积木永生向日葵花束",
+        description: "花了两小时亲手拼完的像素花束，不用浇水永远盛开，送礼仪式感拉满！",
+        imageUrl: svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#E8FFCC"/><circle cx="200" cy="200" r="145" fill="#B8FF00" stroke="#18181B" stroke-width="8"/><circle cx="200" cy="145" r="42" fill="#FFE600" stroke="#18181B" stroke-width="7"/><circle cx="152" cy="145" r="28" fill="#00E5FF" stroke="#18181B" stroke-width="7"/><circle cx="248" cy="145" r="28" fill="#00E5FF" stroke="#18181B" stroke-width="7"/></svg>'),
+        uploaderName: "拼搭狂魔", uploaderAvatar: "🧩", createdAt: Date.now() - 10800000,
+        ratings: [
+          { raterName: "闪电麦昆", raterAvatar: "⚡", score: 9, reason: "自己拼好的更有心意，摆在客厅超亮眼！" }
+        ]
+      },
+      {
+        id: "g4", title: "复古多巴胺小夜灯",
+        description: "三档暖光调节，充电一次能亮一周，晚上拍氛围感照片绝佳道具。",
+        imageUrl: svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#FFE0F0"/><rect x="55" y="55" width="290" height="290" rx="40" fill="#FF3B9A" stroke="#18181B" stroke-width="8"/><polygon points="200,90 275,210 125,210" fill="#FFE600" stroke="#18181B" stroke-width="8" stroke-linejoin="round"/></svg>'),
+        uploaderName: "夜猫子", uploaderAvatar: "🦉", createdAt: Date.now() - 14400000,
+        ratings: [
+          { raterName: "阿橘", raterAvatar: "🐱", score: 7, reason: "颜色很撞色很可爱，就是体积稍微有点小巧。" }
+        ]
+      }
+    ];
+
+    var gifts = safeStorageGet("gift_party_demo_gifts", SAMPLE_GIFTS);
+    var profile = safeStorageGet("gift_party_demo_profile", { name: "", avatar: "🐱" });
+    var state = { tab: "feed", sort: "latest", search: "", score: 8, uploadImg: "", pendingFn: null };
+
+    function saveGifts() { safeStorageSet("gift_party_demo_gifts", gifts); }
+    function avg(g) { return g.ratings.length ? (g.ratings.reduce(function(s,r){return s+r.score;},0)/g.ratings.length).toFixed(1) : "待评"; }
+    function avgNum(g) { return g.ratings.length ? g.ratings.reduce(function(s,r){return s+r.score;},0)/g.ratings.length : 0; }
+    function toast(msg) {
+      var el = document.getElementById("toast");
+      el.textContent = "✨ " + msg;
+      el.style.display = "block";
+      setTimeout(function() { el.style.display = "none"; }, 2400);
+    }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function ensureProfile(fn) {
+      if (profile.name) { fn(); return; }
+      state.pendingFn = fn;
+      renderAvatarGrid();
+      document.getElementById("nickInput").value = RANDOM_NAMES[Math.floor(Math.random()*RANDOM_NAMES.length)];
+      openModal("profileModal");
+    }
+
+    function renderAvatarGrid() {
+      document.getElementById("avatarGrid").innerHTML = AVATARS.map(function(a) {
+        return '<button type="button" onclick="profile.avatar=\'' + a + '\';renderAvatarGrid()" style="height:40px;border-radius:10px;border:2px solid #18181b;font-size:20px;background:' + (profile.avatar===a?'#ffe600':'#fff') + ';cursor:pointer;">' + a + '</button>';
+      }).join("");
+    }
+    function randomNick() { document.getElementById("nickInput").value = RANDOM_NAMES[Math.floor(Math.random()*RANDOM_NAMES.length)]; }
+    function saveProfile() {
+      var n = document.getElementById("nickInput").value.trim();
+      if (!n) return alert("请输入昵称");
+      profile.name = n;
+      safeStorageSet("gift_party_demo_profile", profile);
+      closeModal("profileModal");
+      updateHeader();
+      toast("欢迎入场，" + profile.avatar + " " + profile.name);
+      if (state.pendingFn) { var f = state.pendingFn; state.pendingFn = null; f(); }
+    }
+    function updateHeader() {
+      document.getElementById("profileBtn").textContent = profile.name ? (profile.avatar + " " + profile.name) : "👤 设置昵称";
+      document.getElementById("subtitle").textContent = "已收集 " + gifts.length + " 件礼物 · 点击卡片即可评分";
+    }
+
+    document.getElementById("profileBtn").onclick = function() {
+      renderAvatarGrid();
+      document.getElementById("nickInput").value = profile.name || RANDOM_NAMES[0];
+      openModal("profileModal");
+    };
+    document.getElementById("openUploadBtn").onclick = function() {
+      ensureProfile(function() {
+        openModal("uploadModal");
+      });
+    };
+    document.getElementById("giftFileInput").onchange = function(e) {
+      var f = e.target.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function() {
+        state.uploadImg = r.result;
+        document.getElementById("uploadPreviewWrap").innerHTML = '<img src="' + r.result + '" style="max-height:160px;border-radius:12px;margin:0 auto;display:block;" />';
+      };
+      r.readAsDataURL(f);
+    };
+
+    function submitGift() {
+      var title = document.getElementById("giftTitleInput").value.trim();
+      var desc = document.getElementById("giftDescInput").value.trim();
+      if (!state.uploadImg) return alert("请先选择礼物图片");
+      if (!title || !desc) return alert("请填写礼物名称和描述");
+      gifts.unshift({
+        id: "g" + Date.now(), title: title, description: desc, imageUrl: state.uploadImg,
+        uploaderName: profile.name, uploaderAvatar: profile.avatar,
+        createdAt: Date.now(), ratings: []
+      });
+      saveGifts();
+      closeModal("uploadModal");
+      document.getElementById("giftTitleInput").value = "";
+      document.getElementById("giftDescInput").value = "";
+      state.uploadImg = "";
+      document.getElementById("uploadPreviewWrap").innerHTML = '<div style="font-size:28px;">📸</div><div style="font-size:13px;font-weight:900;margin-top:4px;">点击拍照或从相册选择</div>';
+      state.tab = "feed";
+      render();
+      toast("礼物发布成功！");
+    }
+
+    function openDetail(id) {
+      var g = gifts.find(function(x) { return x.id === id; }); if (!g) return;
+      var mine = profile.name ? g.ratings.find(function(r) { return r.raterName === profile.name; }) : null;
+      state.score = mine ? mine.score : 8;
+      renderDetail(g, mine ? mine.reason : "");
+      openModal("detailModal");
+    }
+
+    function renderDetail(g, reasonVal) {
+      var scoresHtml = [1,2,3,4,5,6,7,8,9,10].map(function(n) {
+        return '<button type="button" class="score-num ' + (state.score===n?'active':'') + '" onclick="state.score=' + n + ';renderDetail(gifts.find(function(x){return x.id===\'' + g.id + '\';}), document.getElementById(\'reasonInput\').value)">' + n + '</button>';
+      }).join("");
+      var chipsHtml = QUICK_REASONS.map(function(q) {
+        return '<button type="button" onclick="var el=document.getElementById(\'reasonInput\');el.value=el.value?el.value+\'，' + q + '\':\'' + q + '\'" style="padding:4px 10px;border-radius:999px;border:1.5px solid #18181b;background:#f4f4f5;font-size:11px;font-weight:700;cursor:pointer;">+ ' + q + '</button>';
+      }).join("");
+      var ratingsHtml = g.ratings.length ? g.ratings.map(function(r) {
+        return '<div class="toy-card" style="padding:10px;border-radius:14px;margin-bottom:8px;box-shadow:2px 2px 0 #18181b;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
+            '<span style="font-size:12px;font-weight:900;">' + r.raterAvatar + ' ' + r.raterName + '</span>' +
+            '<span style="background:var(--yellow);border:2px solid #18181b;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:900;">' + r.score + ' 分</span>' +
+          '</div>' +
+          '<div style="font-size:13px;color:#3f3f46;">' + r.reason + '</div>' +
+        '</div>';
+      }).join("") : '<div style="text-align:center;padding:14px;border:2px dashed #a1a1aa;border-radius:14px;font-size:12px;font-weight:700;color:#71717a;">还没有人打分，快来抢沙发！</div>';
+
+      document.getElementById("detailContent").innerHTML =
+        '<div style="position:relative;background:#fff;border-bottom:2.5px solid #18181b;">' +
+          '<img src="' + g.imageUrl + '" style="width:100%;max-height:260px;object-fit:contain;display:block;" />' +
+          '<button onclick="closeModal(\'detailModal\')" class="toy-btn" style="position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:999px;background:#fff;">✕</button>' +
+          '<div style="position:absolute;bottom:10px;left:12px;background:var(--yellow);border:2px solid #18181b;border-radius:10px;padding:4px 10px;font-size:13px;font-weight:900;box-shadow:2px 2px 0 #18181b;">' +
+            '⭐ ' + avg(g) + ' / 10 分 (' + g.ratings.length + '人)' +
+          '</div>' +
+        '</div>' +
+        '<div style="padding:16px;">' +
+          '<div style="font-size:12px;font-weight:800;color:#52525b;">来自 ' + g.uploaderAvatar + ' ' + g.uploaderName + '</div>' +
+          '<h2 style="margin:6px 0;font-size:20px;font-weight:900;">' + g.title + '</h2>' +
+          '<p style="margin:0 0 14px;font-size:13px;line-height:1.5;color:#3f3f46;">' + g.description + '</p>' +
+          '<div class="toy-card" style="padding:12px;margin-bottom:16px;">' +
+            '<div style="font-size:13px;font-weight:900;">❤️ 给这件礼物打分 (1–10分)</div>' +
+            '<div class="score-grid">' + scoresHtml + '</div>' +
+            '<div style="background:var(--yellow);border:2px solid #18181b;border-radius:10px;padding:6px;text-align:center;font-size:12px;font-weight:900;margin-bottom:10px;">' +
+              SCORE_TEXT[state.score] +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">' + chipsHtml + '</div>' +
+            '<textarea id="reasonInput" rows="2" class="search-input" style="width:100%;margin-bottom:10px;resize:none;" placeholder="说说你为什么给这个分数...">' + (reasonVal ? reasonVal.replace(/</g,"&lt;") : "") + '</textarea>' +
+            '<button onclick="submitRate(\'' + g.id + '\')" class="toy-btn" style="width:100%;padding:10px;border-radius:12px;background:var(--lime);font-size:14px;">提交 ' + state.score + ' 分评价</button>' +
+          '</div>' +
+          '<div style="font-size:13px;font-weight:900;margin-bottom:8px;">大家的评分与理由 (' + g.ratings.length + ')</div>' +
+          ratingsHtml +
+        '</div>';
+    }
+
+    function submitRate(giftId) {
+      var reasonEl = document.getElementById("reasonInput");
+      var reason = reasonEl.value.trim();
+      if (!reason) return alert("请写一句评分理由~");
+      ensureProfile(function() {
+        var g = gifts.find(function(x) { return x.id === giftId; });
+        var idx = g.ratings.findIndex(function(r) { return r.raterName === profile.name; });
+        var entry = { raterName: profile.name, raterAvatar: profile.avatar, score: state.score, reason: reason };
+        if (idx >= 0) g.ratings[idx] = entry; else g.ratings.unshift(entry);
+        saveGifts();
+        renderDetail(g, reason);
+        render();
+        toast("已打出 " + state.score + " 分！");
+      });
+    }
+
+    function render() {
+      updateHeader();
+      document.querySelectorAll(".nav-btn[data-tab]").forEach(function(btn) {
+        btn.classList.toggle("active", btn.dataset.tab === state.tab);
+      });
+      var main = document.getElementById("mainView");
+      if (state.tab === "feed") {
+        var list = gifts.filter(function(g) {
+          return (!state.search || g.title.indexOf(state.search) !== -1 || g.description.indexOf(state.search) !== -1);
+        });
+        if (state.sort === "score") list = list.slice().sort(function(a,b) { return avgNum(b) - avgNum(a); });
+        else if (state.sort === "popular") list = list.slice().sort(function(a,b) { return b.ratings.length - a.ratings.length; });
+        else list = list.slice().sort(function(a,b) { return b.createdAt - a.createdAt; });
+
+        main.innerHTML =
+          '<div class="controls">' +
+            '<input class="search-input" value="' + state.search + '" oninput="state.search=this.value;render()" placeholder="搜索礼物名称或描述..." />' +
+            '<div class="sort-group">' +
+              '<button class="sort-btn ' + (state.sort==='latest'?'active':'') + '" onclick="state.sort=\'latest\';render()">最新</button>' +
+              '<button class="sort-btn ' + (state.sort==='score'?'active':'') + '" onclick="state.sort=\'score\';render()">高分</button>' +
+              '<button class="sort-btn ' + (state.sort==='popular'?'active':'') + '" onclick="state.sort=\'popular\';render()">热评</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="grid">' +
+            list.map(function(g) {
+              return '<article class="toy-card gift-card" onclick="openDetail(\'' + g.id + '\')">' +
+                '<div class="gift-img-wrap">' +
+                  '<img src="' + g.imageUrl + '" alt="' + g.title + '" />' +
+                  '<div class="score-badge">⭐ ' + avg(g) + '</div>' +
+                '</div>' +
+                '<div class="gift-body">' +
+                  '<div>' +
+                    '<h2 class="gift-title">' + g.title + '</h2>' +
+                    '<p class="gift-desc">' + (g.ratings[0] ? ('💬 “' + g.ratings[0].reason + '”') : g.description) + '</p>' +
+                  '</div>' +
+                  '<div class="gift-footer">' +
+                    '<span>' + g.uploaderAvatar + ' ' + g.uploaderName + '</span>' +
+                    '<span style="color:var(--pink);">❤️ ' + g.ratings.length + '</span>' +
+                  '</div>' +
+                '</div>' +
+              '</article>';
+            }).join("") +
+          '</div>';
+      } else if (state.tab === "rank") {
+        var ranked = gifts.slice().sort(function(a,b) { return (avgNum(b) - avgNum(a)) || (b.ratings.length - a.ratings.length); });
+        main.innerHTML =
+          '<div class="toy-card" style="background:var(--cyan);padding:14px;margin-bottom:14px;">' +
+            '<h2 style="margin:0;font-size:18px;font-weight:900;">🏆 实时潮玩人气榜</h2>' +
+            '<div style="font-size:12px;font-weight:700;margin-top:2px;">按大家打出的 1-10 分平均分实时排名</div>' +
+          '</div>' +
+          ranked.map(function(g,i) {
+            return '<div class="toy-card" onclick="openDetail(\'' + g.id + '\')" style="padding:10px;display:flex;align-items:center;gap:10px;margin-bottom:10px;cursor:pointer;">' +
+              '<div style="width:34px;height:34px;border-radius:10px;border:2px solid #18181b;background:' + (i===0?'var(--yellow)':i===1?'#e4e4e7':'#fff') + ';display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;">' + (i===0?'👑':i+1) + '</div>' +
+              '<img src="' + g.imageUrl + '" style="width:56px;height:56px;border-radius:10px;border:2px solid #18181b;object-fit:cover;flex-shrink:0;" />' +
+              '<div style="min-width:0;flex:1;">' +
+                '<div style="font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + g.title + '</div>' +
+                '<div style="font-size:11px;font-weight:700;color:#71717a;">' + g.uploaderAvatar + ' ' + g.uploaderName + ' · ' + g.ratings.length + ' 人打分</div>' +
+              '</div>' +
+              '<div style="background:var(--pink);color:#fff;border:2px solid #18181b;border-radius:10px;padding:4px 10px;font-weight:900;">' + avg(g) + '</div>' +
+            '</div>';
+          }).join("");
+      } else {
+        main.innerHTML =
+          '<div class="toy-card" style="background:var(--yellow);padding:26px 18px;text-align:center;">' +
+            '<div style="font-size:56px;margin-bottom:8px;">🎲</div>' +
+            '<h2 style="margin:0;font-size:22px;font-weight:900;">手气盲盒抽签机</h2>' +
+            '<p style="font-size:12px;font-weight:700;margin:8px 0 18px;">随机抽取一件礼物，立刻开启 1-10 分点评！</p>' +
+            '<button onclick="openDetail(gifts[Math.floor(Math.random()*gifts.length)].id)" class="toy-btn" style="background:var(--lime);padding:12px 24px;border-radius:16px;font-size:15px;">🎁 抽一个去打分！</button>' +
+          '</div>';
+      }
+    }
+
+    document.querySelectorAll(".nav-btn[data-tab]").forEach(function(btn) {
+      btn.onclick = function() { state.tab = btn.dataset.tab; render(); };
+    });
+    render();
+  </script>
+</body>
+</html>
